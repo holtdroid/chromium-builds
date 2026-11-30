@@ -11,7 +11,7 @@
       "commit": "ab2e5d8ad16ca47ad4361c9517225f1ac884d255",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.33",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/159.0.8154.33",
-      "downloads": 53,
+      "downloads": 67,
       "apks": [
         {
           "kind": "chromium",
@@ -23,7 +23,7 @@
           "size": 405910164,
           "sha256": "e10620fe2482f0eb15e846319d9779bb6167a72e1748143ee703bc70ef81a142",
           "built": "2026-11-25T22:39:52Z",
-          "downloads": 16
+          "downloads": 17
         },
         {
           "kind": "chromium",
@@ -35,7 +35,7 @@
           "size": 410595860,
           "sha256": "5afd3814c51eea97ac49834c455f65f4e73f391f8abd8043454fda94eeea418f",
           "built": "2026-11-25T21:15:12Z",
-          "downloads": 12
+          "downloads": 15
         },
         {
           "kind": "webview",
@@ -47,7 +47,7 @@
           "size": 229645639,
           "sha256": "821d54ab52a260b84cd26dc4bf5bfeddc7f5e47bc479426ad3d6f41885de3e85",
           "built": "2026-11-25T22:39:52Z",
-          "downloads": 16
+          "downloads": 22
         },
         {
           "kind": "webview",
@@ -59,7 +59,7 @@
           "size": 236658225,
           "sha256": "ede3783cf9643f7164a3142b263336985e9e08229562e317cc2bfbac133bec15",
           "built": "2026-11-25T21:15:12Z",
-          "downloads": 9
+          "downloads": 13
         }
       ]
     },
@@ -259,7 +259,7 @@
       "commit": "aa8057651dc34373e52d0a0cefd7904a11b3e130",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.92",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/158.0.8127.92",
-      "downloads": 15,
+      "downloads": 16,
       "apks": [
         {
           "kind": "chromium",
@@ -283,7 +283,7 @@
           "size": 407243595,
           "sha256": "de6a59d9bd390f97077b458a228e96cb9d6bdf664e5a03c857cc658bf7ac48d4",
           "built": "2026-11-24T21:53:10Z",
-          "downloads": 5
+          "downloads": 6
         },
         {
           "kind": "webview",
@@ -2615,7 +2615,7 @@
       "commit": "1e5ae24056ae95ebccdf3d2a8135d8475b4b849e",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/126.0.6478.188",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/126.0.6478.188",
-      "downloads": 13,
+      "downloads": 15,
       "apks": [
         {
           "kind": "chromium",
@@ -2663,7 +2663,7 @@
           "size": 164704779,
           "sha256": "3ae31ef20c6c5ca3fbc247c18d2830fde7d6fc273d32758892cbd2d6bfea3b67",
           "built": "2026-11-03T07:40:36Z",
-          "downloads": 5
+          "downloads": 7
         }
       ]
     },
@@ -2987,7 +2987,7 @@
       "commit": "9a042bddafd2d65cfe3326f1af46b766ad85d79e",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/120.0.6099.231",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/120.0.6099.231",
-      "downloads": 15,
+      "downloads": 18,
       "apks": [
         {
           "kind": "chromium",
@@ -3035,7 +3035,7 @@
           "size": 157088375,
           "sha256": "c383756574c11e775f15d3b2a02b1ad576cc9fd15c74a7471f6853648cdb331a",
           "built": "2026-11-04T00:05:22Z",
-          "downloads": 6
+          "downloads": 9
         }
       ]
     },
@@ -4847,7 +4847,7 @@
       "commit": "8335194bf9a4afb7dcc1755d98118c8ff78a111c",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/90.0.4430.210",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/90.0.4430.210",
-      "downloads": 14,
+      "downloads": 16,
       "apks": [
         {
           "kind": "chromium",
@@ -4883,7 +4883,7 @@
           "size": 95010350,
           "sha256": "017f0061d690e029814977d1d3aab2f604bf3b24d40d74c6e3d60253a27d1eef",
           "built": "2026-11-07T21:33:45Z",
-          "downloads": 2
+          "downloads": 4
         },
         {
           "kind": "webview",
