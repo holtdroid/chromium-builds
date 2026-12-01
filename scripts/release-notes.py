@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "holtdroid/chromium-builds")
-SITE = "https://holtdroid.github.io/chromium-builds/"
+SITE = "https://holtdroid.dev/chromium-builds/"
 ARCH = {"x86_64": "x86_64 (emulators, redroid)", "arm64": "arm64 (phones, Apple Silicon emulators)"}
 
 

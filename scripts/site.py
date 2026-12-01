@@ -283,7 +283,7 @@ def milestone_page(m, patches, base, neighbours):
 
 def main():
     releases, out = Path(sys.argv[1]), Path(sys.argv[2])
-    base = sys.argv[3] if len(sys.argv) > 3 else "https://holtdroid.github.io/chromium-builds/"
+    base = sys.argv[3] if len(sys.argv) > 3 else "https://holtdroid.dev/chromium-builds/"
     root = Path(__file__).resolve().parent.parent / "site"
     versions = [v for v in json.loads(releases.read_text())["versions"] if v["apks"]]
     latest = next((v for v in versions if v["latest"]), versions[0])

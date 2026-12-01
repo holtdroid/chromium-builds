@@ -20,9 +20,9 @@ Every version with direct APK URLs, sizes, SHA-256 digests, channels and dates i
 
 ## Docs
 
-- [Website](https://holtdroid.github.io/chromium-builds/): every version with direct downloads, one page per milestone (`https://holtdroid.github.io/chromium-builds/<milestone>/`)
+- [Website](https://holtdroid.dev/chromium-builds/): every version with direct downloads, one page per milestone (`https://holtdroid.dev/chromium-builds/<milestone>/`)
 - [README](https://github.com/holtdroid/chromium-builds/blob/main/README.md): versions table, install commands, Chromium versus Chrome, how the builds are made
-- [Documentation](https://holtdroid.github.io/sources/chromium/): using these builds as a Holtdroid source
+- [Documentation](https://holtdroid.dev/sources/chromium/): using these builds as a Holtdroid source
 - [Releases](https://github.com/holtdroid/chromium-builds/releases): all APKs
 
 ## Build

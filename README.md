@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://holtdroid.github.io/sources/chromium/"><img src="https://github.com/holtdroid/.github/raw/main/profile/assets/social-chromium-builds.png" alt="Chromium builds — Chromium and WebView for Android from release tags"></a>
+  <a href="https://holtdroid.dev/sources/chromium/"><img src="https://github.com/holtdroid/.github/raw/main/profile/assets/social-chromium-builds.png" alt="Chromium builds — Chromium and WebView for Android from release tags"></a>
 </p>
 
 <p align="center">
   Part of <a href="https://github.com/holtdroid/holtdroid"><b>Holtdroid</b></a> ·
-  <a href="https://holtdroid.github.io/chromium-builds/"><b>Website</b></a> ·
-  <a href="https://holtdroid.github.io/sources/chromium/">Documentation</a> ·
+  <a href="https://holtdroid.dev/chromium-builds/"><b>Website</b></a> ·
+  <a href="https://holtdroid.dev/sources/chromium/">Documentation</a> ·
   <a href="https://github.com/holtdroid">All repositories</a>
 </p>
 
@@ -159,7 +159,7 @@ curl -fsSL https://raw.githubusercontent.com/holtdroid/chromium-builds/main/rele
   | jq -r '.versions[] | select(.milestone == 120) | .apks[] | select(.kind == "webview" and .arch == "x86_64") | .url'
 ```
 
-The website, [holtdroid.github.io/chromium-builds](https://holtdroid.github.io/chromium-builds/),
+The website, [holtdroid.dev/chromium-builds](https://holtdroid.dev/chromium-builds/),
 shows the same list with a page for every milestone. It is built from
 `releases.json` by [`scripts/site.py`](scripts/site.py) and kept on the
 [`gh-pages`](../../tree/gh-pages) branch, and the notes of every release are
