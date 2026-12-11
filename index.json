@@ -358,5 +358,9 @@
   "160.0.8195.6": {
     "chromium": "e1f9458a57a09eaf.webp",
     "webview": "98683aec4ccbf10c.webp"
+  },
+  "160.0.8195.35": {
+    "chromium": "e1f9458a57a09eaf.webp",
+    "webview": "98683aec4ccbf10c.webp"
   }
 }
