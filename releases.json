@@ -73,7 +73,7 @@
       "commit": "8f72a98000191ffee141009832065704db882557",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.6",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/160.0.8195.6",
-      "downloads": 64,
+      "downloads": 66,
       "apks": [
         {
           "kind": "chromium",
@@ -85,7 +85,7 @@
           "size": 405789512,
           "sha256": "88e0b948e94104775c3b2e86989029596772fc1fa82427e95dfbe1fb65ad206f",
           "built": "2026-12-03T19:45:44Z",
-          "downloads": 18
+          "downloads": 19
         },
         {
           "kind": "chromium",
@@ -109,7 +109,7 @@
           "size": 228137236,
           "sha256": "ed6fa1899df2bca1a7c660035407546a023b328f3beb25862bdfc5b46ba00065",
           "built": "2026-12-03T19:45:44Z",
-          "downloads": 22
+          "downloads": 23
         },
         {
           "kind": "webview",
@@ -135,7 +135,7 @@
       "commit": "2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.107",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/159.0.8154.107",
-      "downloads": 6,
+      "downloads": 10,
       "apks": [
         {
           "kind": "chromium",
@@ -147,7 +147,7 @@
           "size": 406385023,
           "sha256": "fc32d1c02a88b24be667bc696209a2db47cd779fb36e302c7016a5ad859f5588",
           "built": "2026-12-16T10:38:32Z",
-          "downloads": 0
+          "downloads": 1
         },
         {
           "kind": "chromium",
@@ -159,7 +159,7 @@
           "size": 411005183,
           "sha256": "565fd176effca1eb57a2fa1f6b8cc9a90317983a360d4c559cc101556b613484",
           "built": "2026-12-16T06:31:31Z",
-          "downloads": 3
+          "downloads": 4
         },
         {
           "kind": "webview",
@@ -171,7 +171,7 @@
           "size": 229842247,
           "sha256": "b6b4575b8ed253498a9181887be898b282cb960468d2413abb753f8a049f63e4",
           "built": "2026-12-16T10:38:32Z",
-          "downloads": 0
+          "downloads": 1
         },
         {
           "kind": "webview",
@@ -183,7 +183,7 @@
           "size": 236920369,
           "sha256": "8c652afb950c96ba87cc27d56965cb794a5667b513b53df74d54633466f5fad3",
           "built": "2026-12-16T06:31:31Z",
-          "downloads": 3
+          "downloads": 4
         }
       ]
     },
