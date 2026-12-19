@@ -29,19 +29,27 @@ def notes(v):
             if a["arch"] != arch:
                 continue
             rows.append(f"| [`{a['name']}`]({a['url']}) | `{a['package']}` | {ARCH[arch]} | {mb(a['size'])} | `{a['sha256']}` |")
-    arch = "x86_64" if any(a["arch"] == "x86_64" for a in v["apks"]) else "arm64"
-    names = {a["kind"]: a["name"] for a in v["apks"] if a["arch"] == arch}
+    names = {}
+    for arch in ("arm64", "x86_64"):
+        names.update({a["kind"]: a["name"] for a in v["apks"] if a["arch"] == arch})
     install = []
     if "chromium" in names:
         install.append(f"adb install {names['chromium']}")
     if "webview" in names:
         install += [f"adb install {names['webview']}", "adb shell cmd webviewupdate set-webview-implementation com.android.webview"]
+    desktop = ""
+    if "desktop" in names:
+        install += ["# or Chromium for desktop Android, with extensions, instead of the regular one", f"adb install {names['desktop']}"]
+        desktop = (
+            "\n\n`desktop-*` is the same Chromium built for desktop Android (`is_desktop_android = true`), with extensions."
+            " It has the same package, `org.chromium.chrome`, so it replaces the regular build: install one or the other."
+        )
     return f"""Released to Android {v['channel']}: {v['releasedToAndroid'] or 'unknown'}
 
 
 **Chromium {version} and Android WebView {m} APKs** for Android emulators and phones, built from the
 [`{version}`]({v['source']}) tag of Chromium with proprietary codecs (H.264, AAC, HEVC parsing), without patches.
-Unofficial build, not affiliated with Google or the Chromium project.
+Unofficial build, not affiliated with Google or the Chromium project.{desktop}
 
 | File | Package | Architecture | Size | SHA-256 |
 | --- | --- | --- | --- | --- |

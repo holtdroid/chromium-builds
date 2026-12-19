@@ -9,6 +9,9 @@ on:
       arches:
         description: Architectures
         default: x86_64,arm64
+      variants:
+        description: 'Variants: "standard" (Chromium and WebView), "desktop" (desktop Android Chromium with extensions, milestone 160 and newer)'
+        default: standard,desktop
       parallel:
         description: Builds at once (the organisation shares about 20 runners, keep some free)
         default: "4"
@@ -30,8 +33,9 @@ jobs:
         env:
           MILESTONES: ${{ inputs.milestones || 'previous,latest,beta' }}
           ARCHES: ${{ inputs.arches || 'x86_64,arm64' }}
+          VARIANTS: ${{ inputs.variants || 'standard,desktop' }}
         run: |
-          builds=$(scripts/resolve.sh "$MILESTONES" "$ARCHES")
+          builds=$(scripts/resolve.sh "$MILESTONES" "$ARCHES" "$VARIANTS")
           echo "$builds" | jq .
           echo "builds=$builds" >>"$GITHUB_OUTPUT"
       - run: gh workflow run readme.yml || true
@@ -40,14 +44,16 @@ jobs:
 
   build:
     needs: resolve
+    if: needs.resolve.outputs.builds != '[]'
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.parallel || '4') }}
       matrix:
         include: ${{ fromJSON(needs.resolve.outputs.builds) }}
-    name: ${{ matrix.version }} ${{ matrix.arch }}
+    name: ${{ matrix.version }} ${{ matrix.arch }}${{ matrix.variant == 'desktop' && ' desktop' || '' }}
     uses: ./.github/workflows/chain.yml
     secrets: inherit
     with:
       version: ${{ matrix.version }}
       arch: ${{ matrix.arch }}
+      variant: ${{ matrix.variant }}

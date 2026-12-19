@@ -5,6 +5,7 @@ on:
     inputs:
       version: { type: string, required: true }
       arch: { type: string, required: true }
+      variant: { type: string, default: standard }
       first: { type: boolean, default: false }
     outputs:
       done:
@@ -22,7 +23,9 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
       ARCH: ${{ inputs.arch }}
-      ARTIFACT: out-${{ inputs.version }}-${{ inputs.arch }}
+      VARIANT: ${{ inputs.variant }}
+      OUT: ${{ inputs.arch }}${{ inputs.variant == 'desktop' && '-desktop' || '' }}
+      ARTIFACT: out-${{ inputs.version }}-${{ inputs.arch }}${{ inputs.variant == 'desktop' && '-desktop' || '' }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       SCCACHE_BUCKET: ${{ vars.SCCACHE_BUCKET }}
@@ -40,8 +43,10 @@ jobs:
         id: existing
         if: inputs.first
         run: |
+          last=webview
+          [[ $VARIANT == desktop ]] && last=desktop
           if gh release view "$VERSION" --json assets -q '.assets[].name' 2>/dev/null \
-            | grep -qx "webview-$VERSION-$ARCH.apk"; then
+            | grep -qx "$last-$VERSION-$ARCH.apk"; then
             echo "done=true" >>"$GITHUB_OUTPUT"
           fi
 
@@ -93,7 +98,7 @@ jobs:
           limit=$(( STARTED + 330 * 60 - 35 * 60 - $(date +%s) ))
           echo "build time: $(( limit / 60 )) min"
           set +e
-          recipe/scripts/build.sh "$ARCH" "$limit"
+          recipe/scripts/build.sh "$ARCH" "$limit" "$VARIANT"
           code=$?
           set -e
           df -h .
@@ -112,7 +117,7 @@ jobs:
       - name: Pack build directory
         if: steps.build.outputs.done == 'false'
         run: |
-          tar --format=posix -C chromium/src -cf - "out/$ARCH" | zstd -T0 -3 -o out.tar.zst
+          tar --format=posix -C chromium/src -cf - "out/$OUT" | zstd -T0 -3 -o out.tar.zst
           ls -lh out.tar.zst
 
       - name: Save build directory
@@ -128,7 +133,7 @@ jobs:
       - name: Publish
         if: steps.build.outputs.done == 'true'
         run: |
-          recipe/scripts/package.sh "$VERSION" "$ARCH" dist
+          recipe/scripts/package.sh "$VERSION" "$ARCH" dist "$VARIANT"
           recipe/scripts/notes.sh "$VERSION" >notes.md
           pre=()
           head -1 notes.md | grep -q 'Android Stable' || pre=(--prerelease)
@@ -139,7 +144,12 @@ jobs:
             gh release upload "$VERSION" dist/*.apk --clobber && break
             sleep $((n * 30))
           done
-          [[ $(gh release view "$VERSION" --json assets -q "[.assets[].name | select(endswith(\"$ARCH.apk\"))] | length") == 2 ]]
-          newest=$(gh release list --limit 1000 --exclude-pre-releases --json tagName -q '.[].tagName' | sort -V | tail -1)
-          gh release edit "$newest" --latest
+          assets=$(gh release view "$VERSION" --json assets -q '.assets[].name')
+          for f in dist/*.apk; do grep -qx "${f#dist/}" <<<"$assets"; done
+          if [[ $VARIANT == standard ]]; then
+            newest=$(gh api "repos/$GH_REPO/releases?per_page=100" --paginate \
+              -q '.[] | select((.prerelease or .draft | not) and any(.assets[]; .name | startswith("chromium-"))) | .tag_name' \
+              | sort -V | tail -1)
+            gh release edit "$newest" --latest
+          fi
           gh workflow run readme.yml || true

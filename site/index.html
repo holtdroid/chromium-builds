@@ -203,7 +203,8 @@ const FIRST = __FIRST__;
 const ICONS = __ICONS__;
 const REPO = "https://github.com/holtdroid/chromium-builds";
 const $ = (id) => document.getElementById(id);
-const name = (v, k, r) => `${k === "c" ? "chromium" : "webview"}-${v}-${r === "a" ? "arm64" : "x86_64"}.apk`;
+const KIND = { c: "chromium", w: "webview", d: "desktop" };
+const name = (v, k, r) => `${KIND[k]}-${v}-${r === "a" ? "arm64" : "x86_64"}.apk`;
 const url = (v, k, r) => `${REPO}/releases/download/${v}/${name(v, k, r)}`;
 const apk = (e, k, r) => e.a.find((x) => x.k === k && x.r === r);
 const mb = (b) => Math.round(b / 1048576) + " MB";
@@ -307,15 +308,17 @@ function renderRows() {
   const list = DATA.filter((e) => (!st.ch || e.c === st.ch) && (!q || e.v.startsWith(q) || String(e.m) === q));
   const shown = st.all || q ? list : list.slice(0, 12);
   $("rows").innerHTML = shown.map((e) => {
-    const c = apk(e, "c", r), w = apk(e, "w", r);
+    const c = apk(e, "c", r), w = apk(e, "w", r), d = apk(e, "d", r);
+    const desk = d ? `<a class="file" href="${url(e.v, "d", r)}" target="_blank" rel="noopener"><span class="k">desktop</span><small>${mb(d.s)}</small></a>` : "";
+    const sums = [["c", c], ["w", w], ["d", d]].filter(([, x]) => x).map(([k, x]) => `${x.h}  ${name(e.v, k, r)}`).join("\n");
     const pill = e.l ? `<span class="pill pill-l">latest</span>` : e.c === "b" ? `<span class="pill pill-b">beta</span>` : `<span class="pill pill-s">stable</span>`;
     return `<tr>
       <td><div class="ver"><img src="${ICONS[c.i] || ""}" alt="" width="26" height="26" loading="lazy"><a href="${e.m}/">${e.v}</a></div></td>
       <td>${pill}</td>
       <td class="dt">${e.d}</td>
-      <td><a class="file" href="${url(e.v, "c", r)}" target="_blank" rel="noopener"><span class="k">chromium</span><small>${mb(c.s)}</small></a></td>
+      <td><a class="file" href="${url(e.v, "c", r)}" target="_blank" rel="noopener"><span class="k">chromium</span><small>${mb(c.s)}</small></a>${desk}</td>
       <td><a class="file" href="${url(e.v, "w", r)}" target="_blank" rel="noopener"><span class="k">webview</span><small>${mb(w.s)}</small></a></td>
-      <td><button type="button" class="sha" data-text="${c.h}  ${name(e.v, "c", r)}\n${w.h}  ${name(e.v, "w", r)}">sha256</button></td>
+      <td><button type="button" class="sha" data-text="${sums}">sha256</button></td>
     </tr>`;
   }).join("");
   $("count").textContent = `${shown.length} of ${list.length}`;

@@ -155,6 +155,7 @@ td.dt { font: 400 0.82rem var(--mono); color: var(--muted); }
 .file .k { color: var(--str); }
 .file small { color: var(--num); font-size: 0.76rem; }
 .file:hover { border-color: var(--accent); }
+.file + .file { display: flex; width: fit-content; margin-top: 4px; }
 .sha { font: 500 0.72rem var(--mono); color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 6px; padding: 4px 7px; cursor: pointer; }
 .more { margin-top: 14px; font: 500 0.85rem var(--mono); background: var(--surface); color: var(--accent); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 

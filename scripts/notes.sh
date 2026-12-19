@@ -21,6 +21,7 @@ with proprietary codecs (H.264, AAC, HEVC parsing) enabled.
 | --- | --- |
 | \`chromium-$version-<arch>.apk\` | the browser, \`org.chromium.chrome\` |
 | \`webview-$version-<arch>.apk\` | the WebView provider, \`com.android.webview\` |
+$( ((${version%%.*} >= ${DESKTOP_FROM:-160})) && echo "| \`desktop-$version-<arch>.apk\` | the browser built for desktop Android, with extensions, \`org.chromium.chrome\` |")
 
 Signed with Chromium's public debug key. Not Google Chrome: no Google
 services, no Widevine.

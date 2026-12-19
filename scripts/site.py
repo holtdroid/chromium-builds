@@ -134,16 +134,18 @@ def released(v):
 def index_rows(versions):
     rows = []
     for v in versions:
-        c, w = apk(v, "chromium", "x86_64"), apk(v, "webview", "x86_64")
+        c, w, d = apk(v, "chromium", "x86_64"), apk(v, "webview", "x86_64"), apk(v, "desktop", "x86_64")
         if not c or not w:
             continue
+        desk = f'<a class="file" href="{d["url"]}"><span class="k">desktop</span><small>{mb(d["size"])}</small></a>' if d else ""
+        sums = "&#10;".join(f'{a["sha256"]}  {a["name"]}' for a in (c, w, d) if a)
         rows.append(
             f'<tr><td><div class="ver"><img src="{c["icon"] or ""}" alt="" width="26" height="26" loading="lazy">'
             f'<a href="{v["milestone"]}/">{v["version"]}</a></div></td><td>{pill(v)}</td>'
             f'<td class="dt">{released(v)}</td>'
-            f'<td><a class="file" href="{c["url"]}"><span class="k">chromium</span><small>{mb(c["size"])}</small></a></td>'
+            f'<td><a class="file" href="{c["url"]}"><span class="k">chromium</span><small>{mb(c["size"])}</small></a>{desk}</td>'
             f'<td><a class="file" href="{w["url"]}"><span class="k">webview</span><small>{mb(w["size"])}</small></a></td>'
-            f'<td><button type="button" class="sha" data-text="{c["sha256"]}  {c["name"]}&#10;{w["sha256"]}  {w["name"]}">sha256</button></td></tr>'
+            f'<td><button type="button" class="sha" data-text="{sums}">sha256</button></td></tr>'
         )
     return "".join(rows)
 
@@ -170,7 +172,11 @@ def milestone_page(m, patches, base, neighbours):
         f"released to Android {v['channel']} on {released(v)}. Built from Chromium's release tag with H.264 and AAC."
     )
     apps = []
-    for kind, label, package in (("chromium", f"Chromium {m} for Android", "org.chromium.chrome"), ("webview", f"Android WebView {m} (Chromium build)", "com.android.webview")):
+    for kind, label, package in (
+        ("chromium", f"Chromium {m} for Android", "org.chromium.chrome"),
+        ("webview", f"Android WebView {m} (Chromium build)", "com.android.webview"),
+        ("desktop", f"Chromium {m} for desktop Android, with extensions", "org.chromium.chrome"),
+    ):
         files = [a for a in v["apks"] if a["kind"] == kind]
         if not files:
             continue
@@ -199,25 +205,27 @@ def milestone_page(m, patches, base, neighbours):
 
     files = []
     for arch in ("x86_64", "arm64"):
-        for kind in ("chromium", "webview"):
+        for kind in ("chromium", "webview", "desktop"):
             a = apk(v, kind, arch)
             if not a:
                 continue
             files.append(
                 f'<tr><td><div class="ver"><img src="{a["icon"] or ""}" alt="" width="26" height="26">'
                 f'<a class="file" href="{a["url"]}"><span class="k">{kind}</span><small>{mb(a["size"])}</small></a></div></td>'
-                f'<td class="dt">{"org.chromium.chrome" if kind == "chromium" else "com.android.webview"}</td>'
+                f'<td class="dt">{"com.android.webview" if kind == "webview" else "org.chromium.chrome"}</td>'
                 f'<td class="dt">{ARCH[arch]}</td>'
                 f'<td><button type="button" class="sha" data-text="{a["sha256"]}  {a["name"]}" title="{a["sha256"]}">sha256</button></td></tr>'
             )
     arch = "x86_64" if apk(v, "chromium", "x86_64") else "arm64"
-    c, w = apk(v, "chromium", arch), apk(v, "webview", arch)
+    c, w, d = apk(v, "chromium", arch), apk(v, "webview", arch), apk(v, "desktop", arch)
     install = []
     if c:
         install.append(f'<span class="pr">$ </span>adb install {c["name"]}')
     if w:
         install.append(f'<span class="pr">$ </span>adb install {w["name"]}')
         install.append('<span class="pr">$ </span>adb shell cmd webviewupdate \\\n    set-webview-implementation <span class="ts">com.android.webview</span>')
+    if d:
+        install.append(f'# or Chromium for desktop Android, with extensions, instead of the regular one\n<span class="pr">$ </span>adb install {d["name"]}')
     others = "".join(
         f'<tr><td class="dt"><a href="{REPO}/releases/tag/{p["version"]}" target="_blank" rel="noopener">{p["version"]}</a></td><td>{pill(p)}</td><td class="dt">{released(p)}</td></tr>'
         for p in patches[1:]
@@ -253,7 +261,7 @@ def milestone_page(m, patches, base, neighbours):
       <div class="block-head">
         <div class="label">INSTALL</div>
         <h2>Install Chromium {m} on an emulator or a phone</h2>
-        <p>The WebView installs on AOSP emulator images, redroid and rooted devices. Google APIs and Google Play images accept only Google's signed WebView.</p>
+        <p>The WebView installs on AOSP emulator images, redroid and rooted devices. Google APIs and Google Play images accept only Google's signed WebView.{" The desktop APK is Chromium built for desktop Android, with extensions; it has the same package as the regular browser and replaces it." if d else ""}</p>
       </div>
       <div class="code" id="i1"><div class="code-bar"><span>SHELL · {arch.upper()}</span><button class="copy" type="button" data-copy="i1">copy</button></div><pre>{chr(10).join(install)}</pre></div>
     </div>
@@ -285,7 +293,7 @@ def main():
     releases, out = Path(sys.argv[1]), Path(sys.argv[2])
     base = sys.argv[3] if len(sys.argv) > 3 else "https://holtdroid.dev/chromium-builds/"
     root = Path(__file__).resolve().parent.parent / "site"
-    versions = [v for v in json.loads(releases.read_text())["versions"] if v["apks"]]
+    versions = [v for v in json.loads(releases.read_text())["versions"] if {"chromium", "webview"} <= {a["kind"] for a in v["apks"]}]
     latest = next((v for v in versions if v["latest"]), versions[0])
     milestones = sorted({v["milestone"] for v in versions})
 

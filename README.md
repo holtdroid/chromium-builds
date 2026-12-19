@@ -41,6 +41,7 @@ Stable patch of its milestone) and holds:
 | --- | --- |
 | `chromium-<version>-<arch>.apk` | the browser, `org.chromium.chrome` |
 | `webview-<version>-<arch>.apk` | the WebView provider, `com.android.webview` |
+| `desktop-<version>-<arch>.apk` | from milestone 160: the browser built for desktop Android, with extensions, `org.chromium.chrome` |
 
 Besides the last Stable patch of each milestone, the daily build picks up
 the newest Android Beta, published as a pre-release.
@@ -210,6 +211,19 @@ signed with the same key: AOSP emulator images (not *Google APIs* or
 architecture of the device: x86_64 for emulators on a PC, arm64 for phones
 and emulators on Apple Silicon.
 
+### Desktop Android, with extensions
+
+From milestone 160 each release also has `desktop-<version>-<arch>.apk`:
+the same Chromium built with `is_desktop_android = true`, the configuration
+Chromium uses for Android laptops and tablets. It has the desktop-style
+toolbar and supports extensions (Manifest V3), managed at
+`chrome://extensions`. It has the same package as the regular browser,
+`org.chromium.chrome`, so it replaces it: install one or the other.
+
+```sh
+adb install desktop-160.0.8195.60-x86_64.apk
+```
+
 To debug pages, open `chrome://inspect` in a desktop Chrome while the
 device is connected over ADB. Chromium's pages are always inspectable;
 WebView pages are when the app enables `setWebContentsDebuggingEnabled`,
@@ -281,7 +295,8 @@ a release build without symbols or Android lint, 64-bit only, and `proprietary_c
 with `ffmpeg_branding = "Chrome"`, so MP4, H.264, AAC and HEVC play through
 the device's own decoders. Everything is signed with Chromium's public debug
 key, so a newer release installs over an older one, but not over Google's
-own WebView or Chrome.
+own WebView or Chrome. The desktop APK adds only `is_desktop_android = true`
+and builds no WebView.
 
 A summary for AI assistants and crawlers is in [`llms.txt`](llms.txt).
 
@@ -327,10 +342,13 @@ package. Milestones before 100 turn Android lint off with its old argument.
 
 Run the **build** workflow with milestones (`130-156`, `148,152`,
 `latest`, `previous`, `beta`), full versions (`156.0.8078.73`) and
-architectures. A version that is already released, or listed twice, is
-built once. A daily run builds the newest Stable patch of the two newest
+architectures, and variants: `standard` (the browser and the WebView) and
+`desktop` (the desktop Android browser, milestone 160 and newer). Each
+variant builds in its own chain and its own build directory, `out/<arch>` or
+`out/<arch>-desktop`, and publishes into the same release. A version that is
+already released, or listed twice, is built once. A daily run builds the newest Stable patch of the two newest
 milestones, since Google still patches the previous one for a while, and the
-newest Beta.
+newest Beta, in both variants.
 
 Runners get lost, run out of disk and hit network errors, so
 [`retry.yml`](.github/workflows/retry.yml) reruns the failed jobs of a build
@@ -358,3 +376,7 @@ scripts/touch-sources.sh
 scripts/build.sh x86_64
 scripts/package.sh 156.0.8078.73 x86_64 dist
 ```
+
+For the desktop variant, pass `desktop` as the last argument:
+`scripts/build.sh x86_64 0 desktop` and
+`scripts/package.sh 160.0.8195.60 x86_64 dist desktop`.

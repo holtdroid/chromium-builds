@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Usage: icons.sh <dir>
-# Extracts the launcher icon of the Chromium and WebView APKs of every release
-# not yet in <dir>/index.json. Icons are stored once per content as
+# Extracts the launcher icon of the Chromium, WebView and desktop APKs of every
+# release not yet in <dir>/index.json. Icons are stored once per content as
 # <dir>/<sha256 prefix>.<ext>, and an icon that looks the same as a stored
-# one reuses it; index.json maps version -> {chromium, webview}.
+# one reuses it; index.json maps version -> {chromium, webview, desktop}.
 # Needs gh, jq, unzip, aapt2 (AAPT2 or the newest one in $ANDROID_HOME) and
 # Python with Pillow (PYTHON, default python3).
 set -euo pipefail
@@ -55,10 +55,11 @@ gh api "repos/$repo/releases?per_page=100" --paginate \
   | jq -r '.[] | select(.draft | not) | .tag_name as $v
       | [ $v,
           ([.assets[].name | select(startswith("chromium-") and endswith(".apk"))] | first // ""),
-          ([.assets[].name | select(startswith("webview-") and endswith(".apk"))] | first // "") ]
-      | @tsv' \
-  | while IFS=$'\t' read -r version chromium webview; do
-      for kind in chromium webview; do
+          ([.assets[].name | select(startswith("webview-") and endswith(".apk"))] | first // ""),
+          ([.assets[].name | select(startswith("desktop-") and endswith(".apk"))] | first // "") ]
+      | join(",")' \
+  | while IFS=, read -r version chromium webview desktop; do
+      for kind in chromium webview desktop; do
         asset=${!kind}
         [[ -n $asset ]] || continue
         jq -e --arg v "$version" --arg k "$kind" '.[$v][$k]' "$index" >/dev/null && continue

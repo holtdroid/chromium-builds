@@ -34,9 +34,10 @@ for run in $(gh api "repos/$repo/actions/workflows/build.yml/runs?per_page=30" \
   echo "${plan:-[]}" >"$tmp/plan.json"
   planned=$(jq -c --slurpfile plan "$tmp/plan.json" --slurpfile jobs "$tmp/jobs.json" '$plan[0] as $plan | $jobs[0] as $jobs | . + [
     $plan[] | . as $b
-    | [$jobs[] | select(.name | startswith("\($b.version) \($b.arch) / "))] as $own
+    | ($b.variant // "standard") as $variant
+    | [$jobs[] | select(.name | startswith("\($b.version) \($b.arch)\(if $variant == "desktop" then " desktop" else "" end) / "))] as $own
     | if $own == [] then "queued" elif any($own[]; .status != "completed") then "building" else empty end
-    | {version: $b.version, arch: $b.arch, state: .} ]' <<<"$planned")
+    | {version: $b.version, arch: $b.arch, variant: $variant, state: .} ]' <<<"$planned")
 done
 
 for channel in Beta Stable; do
@@ -53,12 +54,12 @@ table=$(jq -r --arg repo "$repo" --argjson icons "$index" --slurpfile planned "$
     ($icons[$v][$kind] // "") as $f
     | if $f == "" then "" else "<img src=\"https://raw.githubusercontent.com/\($repo)/icons/\($f)\" width=\"32\" height=\"32\" alt=\"\($kind)\">" end;
   def mb: (. / 1048576 | round | tostring) + " MB";
-  def state($version; $arch):
-    [$planned[] | select(.version == $version and .arch == $arch) | .state]
+  def state($version; $arch; $variant):
+    [$planned[] | select(.version == $version and .arch == $arch and (.variant // "standard") == $variant) | .state]
     | if index("building") then "building" elif index("queued") then "queued" else "not built" end;
   def download($assets; $kind; $version; $arch):
     ($assets | map(select(.name == "\($kind)-\($version)-\($arch).apk")) | first) as $a
-    | state($version; $arch) as $state
+    | state($version; $arch; if $kind == "desktop" then "desktop" else "standard" end) as $state
     | "https://raw.githubusercontent.com/\($repo)/icons/badges/\($kind)-\($arch)-\(if $a then $a.size | mb else $state end | ascii_downcase | gsub(" "; "-")).svg" as $svg
     | "[![\($arch)](\($svg))](\(if $a then $a.browser_download_url else "https://github.com/\($repo)/actions/workflows/build.yml" end))";
 
@@ -69,9 +70,9 @@ table=$(jq -r --arg repo "$repo" --argjson icons "$index" --slurpfile planned "$
            body: "Released to Android \($d.channel): \($d.time // 0 | ./1000 | todate)"}))
 
   | sort_by(.tag_name | split(".") | map(tonumber)) | reverse
-  | (map(select((.prerelease or .pending) | not) | .tag_name) | first) as $newest
-  | [ "| | Version | Released | | Chromium | | WebView |",
-      "| --- | --- | --- | :---: | --- | :---: | --- |" ]
+  | (map(select((.prerelease or .pending or (any(.assets[]; .name | startswith("chromium-")) | not)) | not) | .tag_name) | first) as $newest
+  | [ "| | Version | Released | | Chromium | | WebView | | Desktop |",
+      "| --- | --- | --- | :---: | --- | :---: | --- | :---: | --- |" ]
     + map(
         .tag_name as $v
         | (.body // "" | capture("Released to Android (?<c>[A-Za-z]+): (?<d>[0-9-]{10})") // {c: "Stable", d: ""}) as $released
@@ -87,12 +88,15 @@ table=$(jq -r --arg repo "$repo" --argjson icons "$index" --slurpfile planned "$
           + " | \(icon($v; "chromium"))"
           + " | \(download(.assets; "chromium"; $v; "x86_64"))<br>\(download(.assets; "chromium"; $v; "arm64"))"
           + " | \(icon($v; "webview"))"
-          + " | \(download(.assets; "webview"; $v; "x86_64"))<br>\(download(.assets; "webview"; $v; "arm64")) |")
+          + " | \(download(.assets; "webview"; $v; "x86_64"))<br>\(download(.assets; "webview"; $v; "arm64"))"
+          + (if any(.assets[]; .name | startswith("desktop-")) or any($planned[]; .version == $v and .variant == "desktop")
+             then " | \(icon($v; "desktop")) | \(download(.assets; "desktop"; $v; "x86_64"))<br>\(download(.assets; "desktop"; $v; "arm64")) |"
+             else " | | — |" end))
   | join("\n")' <<<"$releases")
 
 pending=$(jq --slurpfile planned "$tmp/planned.json" '(map(.tag_name)) as $released
   | [$planned[0][].version] | unique | map(select(. as $v | $released | index($v) | not)) | length' <<<"$releases")
-summary="$(jq length <<<"$releases") versions published, $pending more queued or building, newest first. x86_64 is for emulators and redroid, arm64 for phones."
+summary="$(jq length <<<"$releases") versions published, $pending more queued or building, newest first. x86_64 is for emulators and redroid, arm64 for phones. Desktop is the browser built for desktop Android, with extensions, from milestone 160; it has the same package as Chromium and replaces it."
 
 badge_svg() {
   local label=$1 message=$2 color=$3 logo
@@ -124,7 +128,7 @@ if [[ -n $icons ]]; then
     rest=${name#*-}
     arch=${rest%%-*}
     message=${rest#*-}
-    case $kind in chromium) color=1A73E8 logo=googlechrome ;; *) color=3DDC84 logo=android ;; esac
+    case $kind in chromium | desktop) color=1A73E8 logo=googlechrome ;; *) color=3DDC84 logo=android ;; esac
     case $message in
       *-mb) message="${message%-mb} MB" ;;
       building) color=DFB317 ;;
@@ -145,7 +149,7 @@ if [[ -n $json ]]; then
   jq --arg repo "$repo" --argjson icons "$index" --slurpfile dash "$tmp/dash.json" '
     $dash[0] as $dash
     | sort_by(.tag_name | split(".") | map(tonumber)) | reverse
-    | (map(select(.prerelease | not) | .tag_name) | first) as $newest
+    | (map(select((.prerelease | not) and any(.assets[]; .name | startswith("chromium-"))) | .tag_name) | first) as $newest
     | {
         repository: "https://github.com/\($repo)",
         versions: map(
@@ -163,10 +167,10 @@ if [[ -n $json ]]; then
               downloads: ([.assets[] | select(.name | endswith(".apk")) | .download_count] | add // 0),
               apks: [
                 .assets[]
-                | (.name | capture("^(?<kind>chromium|webview)-.+-(?<arch>x86_64|arm64)\\.apk$")) as $n
+                | (.name | capture("^(?<kind>chromium|webview|desktop)-.+-(?<arch>x86_64|arm64)\\.apk$")) as $n
                 | {
                     kind: $n.kind,
-                    package: (if $n.kind == "chromium" then "org.chromium.chrome" else "com.android.webview" end),
+                    package: (if $n.kind == "webview" then "com.android.webview" else "org.chromium.chrome" end),
                     arch: $n.arch,
                     name,
                     url: .browser_download_url,

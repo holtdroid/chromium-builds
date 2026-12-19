@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Usage: build.sh <arch> [seconds]
-#   arch: x86_64 | arm64
-# Builds ChromePublic and SystemWebView into src/out/<arch>. With a time limit
-# the build is interrupted cleanly and exits 124; running it again resumes.
+# Usage: build.sh <arch> [seconds] [variant]
+#   arch:    x86_64 | arm64
+#   variant: standard (default) | desktop
+# The standard variant builds ChromePublic and SystemWebView into src/out/<arch>,
+# the desktop one builds ChromePublic for desktop Android, with extensions, into
+# src/out/<arch>-desktop. With a time limit the build is interrupted cleanly and
+# exits 124; running it again resumes.
 set -euo pipefail
 
 arch=${1:?arch}
 limit=${2:-0}
+variant=${3:-standard}
 root=${CHROMIUM_ROOT:-$PWD/chromium}
 export PATH="$root/depot_tools:$PATH" DEPOT_TOOLS_UPDATE=0
 [[ -d $root/bin ]] && export PATH="$root/depot_tools:$root/bin:$PATH"
@@ -18,7 +22,11 @@ case $arch in
 esac
 
 cd "$root/src"
-out=out/$arch
+case $variant in
+  standard) out=out/$arch targets=(chrome_public_apk system_webview_apk) ;;
+  desktop) out=out/$arch-desktop targets=(chrome_public_apk) ;;
+  *) echo "unknown variant $variant" >&2; exit 2 ;;
+esac
 
 if [[ ! -f $out/build.ninja ]]; then
   mkdir -p "$out"
@@ -40,6 +48,9 @@ proprietary_codecs = true
 ffmpeg_branding = "Chrome"
 enable_hevc_parser_and_hw_decoder = true
 EOF
+  if [[ $variant == desktop ]]; then
+    echo 'is_desktop_android = true' >>"$out/args.gn"
+  fi
   if (($(sed -n 's/^MAJOR=//p' chrome/VERSION) < 100)); then
     echo 'disable_android_lint = true' >>"$out/args.gn"
   fi
@@ -49,7 +60,6 @@ EOF
   gn gen "$out"
 fi
 
-targets=(chrome_public_apk system_webview_apk)
 if ((limit > 0)); then
   timeout --signal=INT --kill-after=10m "$limit" autoninja -C "$out" "${targets[@]}"
 else
