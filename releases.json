@@ -73,7 +73,7 @@
       "commit": "c63758ea9983d2ff472db32bdb71892d3cae06c5",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.60",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/160.0.8195.60",
-      "downloads": 50,
+      "downloads": 51,
       "apks": [
         {
           "kind": "chromium",
@@ -85,7 +85,7 @@
           "size": 406134217,
           "sha256": "d7414be2842b1ddc4ac30e4ea81f4f0af6d1718814fe3258c27cd54adc647bef",
           "built": "2026-12-17T17:08:35Z",
-          "downloads": 16
+          "downloads": 17
         },
         {
           "kind": "chromium",
@@ -264,6 +264,18 @@
         {
           "kind": "chromium",
           "package": "org.chromium.chrome",
+          "arch": "arm64",
+          "name": "chromium-159.0.8154.112-arm64.apk",
+          "url": "https://github.com/holtdroid/chromium-builds/releases/download/159.0.8154.112/chromium-159.0.8154.112-arm64.apk",
+          "icon": "https://raw.githubusercontent.com/holtdroid/chromium-builds/icons/e1f9458a57a09eaf.webp",
+          "size": 406385011,
+          "sha256": "0b3124bb01be8c52681e96b28bdde4a6014f0478906514ad532f007682dccb5d",
+          "built": "2026-12-19T23:04:03Z",
+          "downloads": 0
+        },
+        {
+          "kind": "chromium",
+          "package": "org.chromium.chrome",
           "arch": "x86_64",
           "name": "chromium-159.0.8154.112-x86_64.apk",
           "url": "https://github.com/holtdroid/chromium-builds/releases/download/159.0.8154.112/chromium-159.0.8154.112-x86_64.apk",
@@ -272,6 +284,18 @@
           "sha256": "fec9feee67e2f93f0b6798c5cc45feaff16d05cbfbe6884db8f297fd76a969d9",
           "built": "2026-12-19T17:37:35Z",
           "downloads": 5
+        },
+        {
+          "kind": "webview",
+          "package": "com.android.webview",
+          "arch": "arm64",
+          "name": "webview-159.0.8154.112-arm64.apk",
+          "url": "https://github.com/holtdroid/chromium-builds/releases/download/159.0.8154.112/webview-159.0.8154.112-arm64.apk",
+          "icon": "https://raw.githubusercontent.com/holtdroid/chromium-builds/icons/98683aec4ccbf10c.webp",
+          "size": 229907783,
+          "sha256": "6ff03e10bf02194d219607f3aa597c8f459cabb8dc04152a73b54c18b9199d92",
+          "built": "2026-12-19T23:04:03Z",
+          "downloads": 0
         },
         {
           "kind": "webview",
