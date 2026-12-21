@@ -97,7 +97,7 @@
       "commit": "c63758ea9983d2ff472db32bdb71892d3cae06c5",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.60",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/160.0.8195.60",
-      "downloads": 82,
+      "downloads": 88,
       "apks": [
         {
           "kind": "chromium",
@@ -109,7 +109,7 @@
           "size": 406134217,
           "sha256": "d7414be2842b1ddc4ac30e4ea81f4f0af6d1718814fe3258c27cd54adc647bef",
           "built": "2026-12-17T17:08:35Z",
-          "downloads": 25
+          "downloads": 27
         },
         {
           "kind": "chromium",
@@ -121,7 +121,7 @@
           "size": 410606921,
           "sha256": "5842292bf9f36ce3e4ca289412de450d932a9a65aac17c315235a8c47acccd4b",
           "built": "2026-12-18T12:07:24Z",
-          "downloads": 10
+          "downloads": 11
         },
         {
           "kind": "desktop",
@@ -157,7 +157,7 @@
           "size": 228399380,
           "sha256": "67612f27fd319d761c6a29996b142b400ec8f7ac45a5d64435f45d65ec0d5f24",
           "built": "2026-12-17T17:08:36Z",
-          "downloads": 26
+          "downloads": 27
         },
         {
           "kind": "webview",
@@ -169,7 +169,7 @@
           "size": 235280894,
           "sha256": "53b1e2c2e855558e6300744e704a242e845efc3bccaee136cb5360f0042abcf1",
           "built": "2026-12-18T12:07:24Z",
-          "downloads": 20
+          "downloads": 22
         }
       ]
     },
@@ -307,7 +307,7 @@
       "commit": "320e043c27115e490236803d38a3bac84239eff5",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.112",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/159.0.8154.112",
-      "downloads": 69,
+      "downloads": 78,
       "apks": [
         {
           "kind": "chromium",
@@ -319,7 +319,7 @@
           "size": 406385011,
           "sha256": "0b3124bb01be8c52681e96b28bdde4a6014f0478906514ad532f007682dccb5d",
           "built": "2026-12-19T23:04:03Z",
-          "downloads": 28
+          "downloads": 30
         },
         {
           "kind": "chromium",
@@ -331,7 +331,7 @@
           "size": 411070707,
           "sha256": "fec9feee67e2f93f0b6798c5cc45feaff16d05cbfbe6884db8f297fd76a969d9",
           "built": "2026-12-19T17:37:35Z",
-          "downloads": 12
+          "downloads": 15
         },
         {
           "kind": "webview",
@@ -343,7 +343,7 @@
           "size": 229907783,
           "sha256": "6ff03e10bf02194d219607f3aa597c8f459cabb8dc04152a73b54c18b9199d92",
           "built": "2026-12-19T23:04:03Z",
-          "downloads": 12
+          "downloads": 13
         },
         {
           "kind": "webview",
@@ -355,7 +355,7 @@
           "size": 236920369,
           "sha256": "3fd887e25ebcba7be9e23b82b87c8ed2cb650bb1958d20f1474af5946d882323",
           "built": "2026-12-19T17:37:35Z",
-          "downloads": 17
+          "downloads": 20
         }
       ]
     },
@@ -431,7 +431,7 @@
       "commit": "2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.107",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/159.0.8154.107",
-      "downloads": 43,
+      "downloads": 47,
       "apks": [
         {
           "kind": "chromium",
@@ -467,7 +467,7 @@
           "size": 229842247,
           "sha256": "b6b4575b8ed253498a9181887be898b282cb960468d2413abb753f8a049f63e4",
           "built": "2026-12-16T10:38:32Z",
-          "downloads": 7
+          "downloads": 11
         },
         {
           "kind": "webview",
@@ -803,7 +803,7 @@
       "commit": "5ff9b21a37fbc784561076fb23670ae4694bb605",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.108",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/158.0.8127.108",
-      "downloads": 184,
+      "downloads": 188,
       "apks": [
         {
           "kind": "chromium",
@@ -815,7 +815,7 @@
           "size": 405981859,
           "sha256": "6e3fd9edbf6b1e9986929a28715c06d57fb1ea146737729db8ceeeab12a09b59",
           "built": "2026-12-03T12:20:28Z",
-          "downloads": 33
+          "downloads": 34
         },
         {
           "kind": "chromium",
@@ -839,7 +839,7 @@
           "size": 229711447,
           "sha256": "f45aaf34ca000c3fbf6751c668b3b8c1818d6e35625e59851d01e4dddd8e2114",
           "built": "2026-12-03T12:20:28Z",
-          "downloads": 61
+          "downloads": 62
         },
         {
           "kind": "webview",
@@ -851,7 +851,7 @@
           "size": 234495809,
           "sha256": "66cfa0668728934b39ba656010cddfd6e8b36a6d19059ee56c39781d12d3bd57",
           "built": "2026-12-03T11:34:48Z",
-          "downloads": 70
+          "downloads": 72
         }
       ]
     },
@@ -1361,7 +1361,7 @@
       "commit": "a733b5afbb3ba618844ff8876b89ad1a774b2f18",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/157.0.8103.38",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/157.0.8103.38",
-      "downloads": 136,
+      "downloads": 140,
       "apks": [
         {
           "kind": "chromium",
@@ -1373,7 +1373,7 @@
           "size": 403384095,
           "sha256": "4f5be9399234c05089e1bac0a79394bb4e7d9dcf5b3d6645ca3756e15a5d5023",
           "built": "2026-11-04T19:58:38Z",
-          "downloads": 25
+          "downloads": 26
         },
         {
           "kind": "chromium",
@@ -1397,7 +1397,7 @@
           "size": 228914393,
           "sha256": "57b752b29e51917a7f15e3114e661745b8bf6f98e12beed1ce363904d7486ac4",
           "built": "2026-11-04T19:58:38Z",
-          "downloads": 24
+          "downloads": 25
         },
         {
           "kind": "webview",
@@ -1409,7 +1409,7 @@
           "size": 233175606,
           "sha256": "90a798f7e73dca6d12e27f62b9ad1740ca46ac172750f43c70a0b413b227b457",
           "built": "2026-11-05T14:27:55Z",
-          "downloads": 70
+          "downloads": 72
         }
       ]
     },
@@ -1485,7 +1485,7 @@
       "commit": "a21ce95c24ce3964416f09ae1862f53f319eb4d0",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/156.0.8078.79",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/156.0.8078.79",
-      "downloads": 133,
+      "downloads": 138,
       "apks": [
         {
           "kind": "chromium",
@@ -1497,7 +1497,7 @@
           "size": 399831404,
           "sha256": "cfb6abdaddd58a69c0245c453155fd4a59cffea4c0b1a401d5fcc13d6f2f4a8c",
           "built": "2026-11-02T21:08:40Z",
-          "downloads": 23
+          "downloads": 24
         },
         {
           "kind": "chromium",
@@ -1509,7 +1509,7 @@
           "size": 401706079,
           "sha256": "fe48a496cbbba5bca7870eee4f44fba7983e6953f91790dab8026b72d5fe3cb7",
           "built": "2026-11-02T16:48:21Z",
-          "downloads": 17
+          "downloads": 18
         },
         {
           "kind": "webview",
@@ -1521,7 +1521,7 @@
           "size": 227126601,
           "sha256": "a583eaca49c3564273e41f589af4395408ce2e0a86991da98e3ef9a04a0a9567",
           "built": "2026-11-02T21:08:40Z",
-          "downloads": 24
+          "downloads": 25
         },
         {
           "kind": "webview",
@@ -1533,7 +1533,7 @@
           "size": 232305411,
           "sha256": "1a0020684904a499f1523c827e8ca8580817fb8ff46054545beecc3f9f4e893b",
           "built": "2026-11-02T16:48:21Z",
-          "downloads": 69
+          "downloads": 71
         }
       ]
     },
@@ -1547,7 +1547,7 @@
       "commit": "ea4faf0240bb20563429d99ccefa65336951e8dd",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/155.0.8059.88",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/155.0.8059.88",
-      "downloads": 138,
+      "downloads": 142,
       "apks": [
         {
           "kind": "chromium",
@@ -1559,7 +1559,7 @@
           "size": 397889519,
           "sha256": "6e9e94b3bd7dd7d363b8d15ac500dcf3ac619126a48c5981a714c5690574c43b",
           "built": "2026-11-02T19:42:04Z",
-          "downloads": 24
+          "downloads": 25
         },
         {
           "kind": "chromium",
@@ -1583,7 +1583,7 @@
           "size": 226091711,
           "sha256": "ca2f804f7dc7c5686cc6f5a22e4387d5e83411a04238e9a93685e9f681ffee7f",
           "built": "2026-11-02T19:42:04Z",
-          "downloads": 25
+          "downloads": 26
         },
         {
           "kind": "webview",
@@ -1595,7 +1595,7 @@
           "size": 231336039,
           "sha256": "63946e6366361c4eb6cb8545161d735800334c3d892db904f2974f6babe213fd",
           "built": "2026-11-02T13:22:39Z",
-          "downloads": 69
+          "downloads": 71
         }
       ]
     },
@@ -1609,7 +1609,7 @@
       "commit": "4ed32028bcb2d00bc07a8880eb85aca80c9c5ec6",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/154.0.8037.127",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/154.0.8037.127",
-      "downloads": 130,
+      "downloads": 135,
       "apks": [
         {
           "kind": "chromium",
@@ -1621,7 +1621,7 @@
           "size": 394200176,
           "sha256": "9ace0e04d088418c70b05f472c8da064a28a7ef404e687ad7765376b05dc5a6a",
           "built": "2026-11-02T12:37:30Z",
-          "downloads": 24
+          "downloads": 25
         },
         {
           "kind": "chromium",
@@ -1645,7 +1645,7 @@
           "size": 222818361,
           "sha256": "2a8ff49c0ca21c9195ab2b11134d50ba84f59815d0df79b6871a85c106acdf16",
           "built": "2026-11-02T12:37:30Z",
-          "downloads": 21
+          "downloads": 23
         },
         {
           "kind": "webview",
@@ -1657,7 +1657,7 @@
           "size": 228456572,
           "sha256": "af21d0e6cab6b9b233727f40a8955f3805acff8d54f06fae009b0c537a43e065",
           "built": "2026-11-02T23:46:44Z",
-          "downloads": 67
+          "downloads": 69
         }
       ]
     },
@@ -1671,7 +1671,7 @@
       "commit": "792bf6722e73a45aa9e47c163b9901bdc17f3230",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/153.0.8010.53",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/153.0.8010.53",
-      "downloads": 126,
+      "downloads": 130,
       "apks": [
         {
           "kind": "chromium",
@@ -1683,7 +1683,7 @@
           "size": 391224964,
           "sha256": "f36ada84f8655a74167b191f8be03c9d5d5b19ad25596f35fcc559ca15556390",
           "built": "2026-11-02T11:32:19Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "chromium",
@@ -1707,7 +1707,7 @@
           "size": 221683282,
           "sha256": "590a557d9b51d8fdaa08bcf765d0aceac1a22aa1aed5d9e369fd0f2a4a176220",
           "built": "2026-11-02T11:32:19Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "webview",
@@ -1719,7 +1719,7 @@
           "size": 227387108,
           "sha256": "d601a6e07b5683f6f37bd6910f697acde3a2b211f741e3b4fb0b5a3d6209aca6",
           "built": "2026-11-03T07:28:28Z",
-          "downloads": 68
+          "downloads": 70
         }
       ]
     },
@@ -1733,7 +1733,7 @@
       "commit": "4334922f44c77b1208072c4deac29db3af39bbea",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.84",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/152.0.7977.84",
-      "downloads": 120,
+      "downloads": 124,
       "apks": [
         {
           "kind": "chromium",
@@ -1745,7 +1745,7 @@
           "size": 389673317,
           "sha256": "d614ce86d646bfa19ddb0ac49d0f5c306c25aa43be8e8623a0276d9968b8d1f7",
           "built": "2026-11-02T06:09:00Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "chromium",
@@ -1769,7 +1769,7 @@
           "size": 218240226,
           "sha256": "c73330db120599fa65c5dc9116cd78f0c2a62c70776600f79665636234561914",
           "built": "2026-11-02T06:09:00Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "webview",
@@ -1781,7 +1781,7 @@
           "size": 222109008,
           "sha256": "556630bf9c4c803f62bca00451f241cec060ab5fdbab3739317b4f932b7ccc1b",
           "built": "2026-11-02T07:09:16Z",
-          "downloads": 64
+          "downloads": 66
         }
       ]
     },
@@ -1795,7 +1795,7 @@
       "commit": "02fcc75bd274240484d344e0ef73fd82953276bc",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/151.0.7922.175",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/151.0.7922.175",
-      "downloads": 117,
+      "downloads": 121,
       "apks": [
         {
           "kind": "chromium",
@@ -1807,7 +1807,7 @@
           "size": 388942567,
           "sha256": "bf5e7a3758cd297f2d5e6839280a00be2eef1c5535c2a8d3e6a66fd92492096d",
           "built": "2026-11-02T06:45:39Z",
-          "downloads": 20
+          "downloads": 21
         },
         {
           "kind": "chromium",
@@ -1831,7 +1831,7 @@
           "size": 220600939,
           "sha256": "dbdeeb445f839dcf820b3879edca7b255944f08a3dc417e0ffeb84c225237cf1",
           "built": "2026-11-02T06:45:39Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "webview",
@@ -1843,7 +1843,7 @@
           "size": 224270949,
           "sha256": "5c74683d43f9a8df43f6e18347b27b0fa0fe01e73e1d67dc858e24b3f1250340",
           "built": "2026-11-02T02:05:49Z",
-          "downloads": 63
+          "downloads": 65
         }
       ]
     },
@@ -1857,7 +1857,7 @@
       "commit": "99dc70575a5975cd1bba5cb8cc0b4ee48f86a114",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/150.0.7871.189",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/150.0.7871.189",
-      "downloads": 121,
+      "downloads": 125,
       "apks": [
         {
           "kind": "chromium",
@@ -1869,7 +1869,7 @@
           "size": 384613204,
           "sha256": "3c048bcfcbe2e9b12c949cf7055618e9d0d2a411c902391211068735a7df51aa",
           "built": "2026-11-02T04:16:36Z",
-          "downloads": 23
+          "downloads": 24
         },
         {
           "kind": "chromium",
@@ -1893,7 +1893,7 @@
           "size": 218053263,
           "sha256": "c6c3fcc5ec40540bdf9f9cda6c5f50d2c2e3e6298a9a0b6c76b93c271c3de3c9",
           "built": "2026-11-02T04:16:36Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "webview",
@@ -1905,7 +1905,7 @@
           "size": 221919881,
           "sha256": "856a257226fd3ab972db0ff8778d801ae229f45ec63e6ee2bf7f1d2c07a98fc2",
           "built": "2026-11-02T00:03:23Z",
-          "downloads": 65
+          "downloads": 67
         }
       ]
     },
@@ -1919,7 +1919,7 @@
       "commit": "6a7b3dbec3b2ca25877c2553b5473b2f277ef644",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/149.0.7827.201",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/149.0.7827.201",
-      "downloads": 114,
+      "downloads": 118,
       "apks": [
         {
           "kind": "chromium",
@@ -1931,7 +1931,7 @@
           "size": 368484526,
           "sha256": "8dd718e829d70451afa69696895eb9dd61e11c2f4c434b9bd4c3d4a555256709",
           "built": "2026-11-02T06:34:15Z",
-          "downloads": 21
+          "downloads": 22
         },
         {
           "kind": "chromium",
@@ -1955,7 +1955,7 @@
           "size": 206920583,
           "sha256": "7a1391a76db07612f44e2f1330e85693f2f18b97484a1005662ed0950d60d204",
           "built": "2026-11-02T06:34:15Z",
-          "downloads": 20
+          "downloads": 21
         },
         {
           "kind": "webview",
@@ -1967,7 +1967,7 @@
           "size": 232909697,
           "sha256": "e12055789eeed9362568fb0a9f6a5d4e7acfdc417bd8e62a031e8b0467cce542",
           "built": "2026-11-02T06:15:00Z",
-          "downloads": 62
+          "downloads": 64
         }
       ]
     },
@@ -2477,7 +2477,7 @@
       "commit": "c759967f1b8ca5857065acaa4f7b5cdb3a12df7b",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/140.0.7339.208",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/140.0.7339.208",
-      "downloads": 24,
+      "downloads": 25,
       "apks": [
         {
           "kind": "chromium",
@@ -2525,7 +2525,7 @@
           "size": 202808287,
           "sha256": "dbe47e3ef5d847f965f670418b9604f1475d9168d25718dfc54b99e3ada5c7e8",
           "built": "2026-10-30T09:28:49Z",
-          "downloads": 5
+          "downloads": 6
         }
       ]
     },
@@ -2601,7 +2601,7 @@
       "commit": "652997ca80b53948d218ce7c48bf60fd0ad27be2",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/138.0.7204.180",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/138.0.7204.180",
-      "downloads": 50,
+      "downloads": 140,
       "apks": [
         {
           "kind": "chromium",
@@ -2649,7 +2649,7 @@
           "size": 205756716,
           "sha256": "e1ff4e5fac7d66e578160a74f9441c27c886f13d64c51072033a64f7359ec64d",
           "built": "2026-10-31T17:25:32Z",
-          "downloads": 14
+          "downloads": 104
         }
       ]
     },
@@ -3097,7 +3097,7 @@
       "commit": "055dd081228c37cbdf8ae487e9b2772bd42b456b",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/130.0.6723.103",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/130.0.6723.103",
-      "downloads": 19,
+      "downloads": 20,
       "apks": [
         {
           "kind": "chromium",
@@ -3145,7 +3145,7 @@
           "size": 192784137,
           "sha256": "a10af774a2df1284597f5b5ee0b53119e17ace23c68d9faf1aea0ec3e3017a52",
           "built": "2026-10-31T08:18:46Z",
-          "downloads": 5
+          "downloads": 6
         }
       ]
     },
@@ -3221,7 +3221,7 @@
       "commit": "3ba846e404ae77bcc474518fe917dd0642415caa",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/128.0.6613.148",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/128.0.6613.148",
-      "downloads": 17,
+      "downloads": 18,
       "apks": [
         {
           "kind": "chromium",
@@ -3269,7 +3269,7 @@
           "size": 189262470,
           "sha256": "cc1aa64d5ba520e8cb6681f9d868210fdb93246fb9e50d92c440dd06b7ba7c4a",
           "built": "2026-11-03T09:05:13Z",
-          "downloads": 6
+          "downloads": 7
         }
       ]
     },
@@ -3283,7 +3283,7 @@
       "commit": "203565aed74f6f29268d0647bbb693ca4fcb6f80",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/127.0.6533.106",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/127.0.6533.106",
-      "downloads": 15,
+      "downloads": 16,
       "apks": [
         {
           "kind": "chromium",
@@ -3331,7 +3331,7 @@
           "size": 166568814,
           "sha256": "59b7dedf6fea83d0ad17bce626c37cdffe1d2ebd1d134f5142153ac5960149fa",
           "built": "2026-11-03T11:24:33Z",
-          "downloads": 2
+          "downloads": 3
         }
       ]
     },
@@ -3717,7 +3717,7 @@
       "commit": "9a042bddafd2d65cfe3326f1af46b766ad85d79e",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/120.0.6099.231",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/120.0.6099.231",
-      "downloads": 45,
+      "downloads": 46,
       "apks": [
         {
           "kind": "chromium",
@@ -3753,7 +3753,7 @@
           "size": 151148872,
           "sha256": "4175aeda586b2149da52e67fd3d6c29d1df6ce9378f11781115a276e36adfc56",
           "built": "2026-11-03T23:09:17Z",
-          "downloads": 10
+          "downloads": 11
         },
         {
           "kind": "webview",
@@ -4647,7 +4647,7 @@
       "commit": "ac44ed566013d17bf9f83628cad66e9e5427c1d3",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/105.0.5195.136",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/105.0.5195.136",
-      "downloads": 31,
+      "downloads": 42,
       "apks": [
         {
           "kind": "chromium",
@@ -4683,7 +4683,7 @@
           "size": 72798156,
           "sha256": "f0602640a96153c362ff3a8617c16df1829c1bc245eff20f9df0dcf0e666c6e5",
           "built": "2026-11-09T04:09:30Z",
-          "downloads": 6
+          "downloads": 17
         },
         {
           "kind": "webview",
@@ -5391,7 +5391,7 @@
       "commit": "f2d6656bdf16198c04b70efd1952dace3ed7dd8f",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/93.0.4577.82",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/93.0.4577.82",
-      "downloads": 16,
+      "downloads": 18,
       "apks": [
         {
           "kind": "chromium",
@@ -5427,7 +5427,7 @@
           "size": 102021300,
           "sha256": "f32703ed92505cfa82b28a5112b894c783a25a1acdc139435858e38d806b7602",
           "built": "2026-11-09T20:01:44Z",
-          "downloads": 4
+          "downloads": 6
         },
         {
           "kind": "webview",
@@ -5763,7 +5763,7 @@
       "commit": "c0dfcf99c0bbc9c4763c70e5034eb1a970a9ff3b",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/87.0.4280.141",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/87.0.4280.141",
-      "downloads": 19,
+      "downloads": 24,
       "apks": [
         {
           "kind": "chromium",
@@ -5799,7 +5799,7 @@
           "size": 90443321,
           "sha256": "108a26c5c120a1909982e661419ca07d70728283fa9494bea7a2e23227444be7",
           "built": "2026-11-07T07:39:55Z",
-          "downloads": 4
+          "downloads": 9
         },
         {
           "kind": "webview",
