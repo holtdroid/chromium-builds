@@ -97,7 +97,7 @@
       "commit": "c63758ea9983d2ff472db32bdb71892d3cae06c5",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.60",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/160.0.8195.60",
-      "downloads": 201,
+      "downloads": 202,
       "apks": [
         {
           "kind": "chromium",
@@ -121,7 +121,7 @@
           "size": 410606921,
           "sha256": "5842292bf9f36ce3e4ca289412de450d932a9a65aac17c315235a8c47acccd4b",
           "built": "2026-12-18T12:07:24Z",
-          "downloads": 46
+          "downloads": 47
         },
         {
           "kind": "desktop",
