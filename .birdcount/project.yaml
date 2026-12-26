@@ -1,0 +1,6 @@
+title: Chromium Builds
+description: Chromium and Android WebView APKs since Android 11, x86_64 and arm64, with H.264, AAC, HEVC codecs and DevTools
+accent:
+  light: "#2f6fe4"
+  dark: "#467fe7"
+glow: ["#60a5fa", "#1d4ed8"]
