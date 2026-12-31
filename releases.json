@@ -11,7 +11,7 @@
       "commit": "278bb84283b4e3eeb87f1291be21b0de2da00475",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/161.0.8219.7",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/161.0.8219.7",
-      "downloads": 80,
+      "downloads": 82,
       "apks": [
         {
           "kind": "chromium",
@@ -35,7 +35,7 @@
           "size": 413945820,
           "sha256": "df5366f5cae48187cb177c963775e36d4c5fa77bfcf54bd0da5e0889dbfe763b",
           "built": "2026-12-17T17:07:39Z",
-          "downloads": 9
+          "downloads": 11
         },
         {
           "kind": "desktop",
@@ -307,7 +307,7 @@
       "commit": "320e043c27115e490236803d38a3bac84239eff5",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.112",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/159.0.8154.112",
-      "downloads": 302,
+      "downloads": 329,
       "apks": [
         {
           "kind": "chromium",
@@ -331,7 +331,7 @@
           "size": 411070707,
           "sha256": "fec9feee67e2f93f0b6798c5cc45feaff16d05cbfbe6884db8f297fd76a969d9",
           "built": "2026-12-19T17:37:35Z",
-          "downloads": 32
+          "downloads": 58
         },
         {
           "kind": "webview",
@@ -355,7 +355,7 @@
           "size": 236920369,
           "sha256": "3fd887e25ebcba7be9e23b82b87c8ed2cb650bb1958d20f1474af5946d882323",
           "built": "2026-12-19T17:37:35Z",
-          "downloads": 126
+          "downloads": 127
         }
       ]
     },
@@ -5267,7 +5267,7 @@
       "commit": "e4ec56e677acfed2114b6231180b77559218d03b",
       "source": "https://chromium.googlesource.com/chromium/src/+/refs/tags/95.0.4638.74",
       "release": "https://github.com/holtdroid/chromium-builds/releases/tag/95.0.4638.74",
-      "downloads": 52,
+      "downloads": 56,
       "apks": [
         {
           "kind": "chromium",
@@ -5315,7 +5315,7 @@
           "size": 68540190,
           "sha256": "c65580a3e61617afcb2e7bfdeaa55b56b848f2067c95e41ef4f0cba9d828c6fa",
           "built": "2026-11-09T23:46:32Z",
-          "downloads": 22
+          "downloads": 26
         }
       ]
     },
